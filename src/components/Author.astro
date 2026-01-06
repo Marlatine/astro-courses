@@ -1,0 +1,9 @@
+---
+const { avatar, name, time } = Astro.props;
+---
+
+<div class="flex items-center gap-2">
+  <img src={avatar} alt={name} class="w-10 h-10 rounded-full" />
+  <h2>{name}</h2>
+  <p>{time}</p>
+</div>

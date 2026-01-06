@@ -1,0 +1,24 @@
+---
+import data from "../../data/data.json";
+import Card from "../../components/Card.astro";
+import BasicLayout from "../../layouts/BasicLayout.astro";
+import "../../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cards</title>
+  </head>
+  <body>
+    <BasicLayout>
+      <div
+        class="flex flex-wrap gap-6 items-start justify-center mt-20 max-w-7xl mx-auto px-4"
+      >
+        {data.map((article) => <Card data={article} />)}
+      </div>
+    </BasicLayout>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+---
+import Button from "./Button.astro";
+
+type Props = {
+  pricingData: {
+    tier: string;
+    amount_per_month: number;
+    title: string;
+    description: string;
+    btn_text: string;
+    most_popular: boolean;
+    features: { title: string; checked: boolean }[];
+  };
+};
+
+const { pricingData } = Astro.props;
+
+const {
+  tier,
+  amount_per_month,
+  title,
+  description,
+  btn_text,
+  most_popular,
+  features,
+} = pricingData;
+type Tier = "free" | "pro" | "enterprise";
+
+const cardTierStyles: Record<Tier, string> = {
+  free: "bg-white shadow-lg transform transition duration-300 hover:-translate-y-1 hover:shadow-lg",
+
+  enterprise:
+    "bg-white shadow-lg transform transition duration-300 hover:-translate-y-2 hover:shadow-xl",
+
+  pro: "bg-white shadow-2xl transform transition duration-300 scale-105 hover:-translate-y-3 hover:shadow-3xl",
+};
+
+const headerTierStyles: Record<Tier, string> = {
+  free: "bg-transparent text-gray-900 text-center text-purple-600 uppercase tracking-wide",
+  pro: "bg-purple-600 text-white text-center uppercase tracking-wide",
+  enterprise: "bg-yellow-400 text-white text-center uppercase tracking-wide",
+};
+
+const buttonTierStyles: Record<Tier, string> = {
+  free: "text-black border border-black text-center uppercase tracking-wide w-full hover:bg-black hover:text-white",
+  pro: "border border-purple-600 text-purple-600 text-center uppercase hover:bg-purple-600 hover:text-white w-full",
+  enterprise:
+    "border border-yellow-600 text-yellow-600 uppercase hover:bg-yellow-600 hover:text-white hover:border-yellow-600 w-full",
+};
+---
+
+<article class:list={[cardTierStyles[tier.toLowerCase() as Tier]]}>
+  <p class:list={[headerTierStyles[tier.toLowerCase() as Tier]]}>
+    {tier}
+  </p>
+  <div class="px-6 py-4">
+    {
+      most_popular && (
+        <p class="flex items-center justify-center bg-black text-white">
+          Most Popular
+        </p>
+      )
+    }
+    <div class="text-4xl font-bold text-center py-4 px-6">
+      <span>$</span>
+      <span>{amount_per_month}</span>
+      {amount_per_month > 0 && <span>/month</span>}
+    </div>
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </div>
+  <div class="px-6 py-4">
+    <Button
+      id={tier.toLowerCase()}
+      class:list={[buttonTierStyles[tier.toLowerCase() as Tier]]}
+      >{btn_text}</Button
+    >
+  </div>
+  <div class="px-6 py-4">
+    {
+      features.map((f) => (
+        <div>
+          <span>{f.checked ? "✅" : "❌"}</span>
+          <span>{f.title}</span>
+        </div>
+      ))
+    }
+  </div>
+</article>

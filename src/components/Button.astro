@@ -1,0 +1,10 @@
+---
+const { ...rest } = Astro.props;
+---
+
+<button
+  {...rest}
+  class="text-black border border-black px-8 py-2 w-full cursor-pointer"
+>
+  <slot />
+</button>
